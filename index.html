@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2c1725">
+    <title>A Birthday ♡</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div id="petals" aria-hidden="true"></div>
+
+    <main class="app">
+
+
+        <!-- =========================
+         0. رسالة البداية
+    ========================== -->
+
+        <section class="screen active" id="introScreen">
+            <div class="content-card intro-card">
+
+                <div class="eyebrow reveal-item">A PRIVATE WEBSITE</div>
+
+                <div class="lock-ring reveal-item"><span>♡</span></div>
+
+                <h1 class="main-title reveal-item">
+                    موقع خاص لشخص واحد
+                </h1>
+
+                <p class="subtitle reveal-item">
+                    عايزين نتأكد إن إنتِ الشخص اللي الموقع ده اتعمل علشانه . هنسألك ٣ أسئلة عن حاجات إنتِ عارفاها وبتحبيها، وبعدها الموقع هيشتغل ♡
+                </p>
+
+
+
+                <button class="primary-button gold reveal-item" id="introStart">
+                    يلا نبدأ <span>♡</span>
+                </button>
+
+            </div>
+        </section>
+
+        <!-- =========================
+         1. الأسئلة
+    ========================== -->
+
+        <section class="screen" id="quizScreen">
+            <div class="content-card quiz-card">
+
+                <div class="eyebrow reveal-item">A LITTLE SECRET</div>
+                <div class="decorative-heart reveal-item">♡</div>
+
+                <h1 class="main-title reveal-item">
+                    قبل ما نبدأ...
+                </h1>
+
+                <p class="subtitle reveal-item">
+                    محتاج أتأكد إن الشخص الصح هو اللي وصل هنا.
+                </p>
+
+                <div class="progress-area reveal-item">
+                    <div class="progress-info">
+                        <span id="questionCounter">السؤال 1 من 3</span>
+                        <span id="progressPercent">33%</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
+                </div>
+
+                <!-- السؤال الأول -->
+
+                <div class="question-step active" id="question1">
+                    <span class="question-number">01</span>
+                    <h2>ايه هو يوم عيد ميلادك ؟</h2>
+                    <p>لو انتي الشخص الي معموله الموقع دا هتجوبي كل صح </p>
+
+                    <div class="date-inputs">
+                        <label>
+              <span>اليوم</span>
+              <input
+                id="birthDay"
+                type="text"
+                inputmode="numeric"
+                maxlength="2"
+                placeholder="DD"
+                autocomplete="off"
+              >
+            </label>
+
+                        <span class="date-separator">/</span>
+
+                        <label>
+              <span>الشهر</span>
+              <input
+                id="birthMonth"
+                type="text"
+                inputmode="numeric"
+                maxlength="2"
+                placeholder="MM"
+                autocomplete="off"
+              >
+            </label>
+                    </div>
+
+                    <p class="feedback" id="dateFeedback" aria-live="polite"></p>
+
+                    <button class="primary-button" id="dateButton">
+            تأكيد الإجابة
+            <span>♡</span>
+          </button>
+                </div>
+
+                <!-- السؤال الثاني -->
+
+                <div class="question-step" id="question2">
+                    <span class="question-number">02</span>
+                    <h2>سؤال صغير كمان...</h2>
+                    <p>إيه أكتر حيوان بتحبيه؟</p>
+
+                    <div class="options">
+                        <button class="option" data-question="2" data-answer="wrong">
+              <span>الكلاب</span>
+              <span class="option-mark"></span>
+            </button>
+
+                        <button class="option" data-question="2" data-answer="correct">
+              <span>الغزلان</span>
+              <span class="option-mark"></span>
+            </button>
+
+                        <button class="option" data-question="2" data-answer="wrong">
+              <span>الأرانب</span>
+              <span class="option-mark"></span>
+            </button>
+                    </div>
+
+                    <p class="feedback" id="feedback2" aria-live="polite"></p>
+
+                    <button class="primary-button" id="next2" disabled>
+            كمّلي
+            <span>♡</span>
+          </button>
+                </div>
+
+                <!-- السؤال الثالث -->
+
+                <div class="question-step" id="question3">
+                    <span class="question-number">03</span>
+                    <h2>آخر سؤال...</h2>
+                    <p>إيه الفصل اللي بتحبيه أكتر؟</p>
+
+                    <div class="options">
+                        <button class="option" data-question="3" data-answer="correct">
+              <span>الشتاء</span>
+              <span class="option-mark"></span>
+            </button>
+
+                        <button class="option" data-question="3" data-answer="wrong">
+              <span>الصيف</span>
+              <span class="option-mark"></span>
+            </button>
+                    </div>
+
+                    <p class="feedback" id="feedback3" aria-live="polite"></p>
+
+                    <button class="primary-button" id="next3" disabled>
+            افتحي المفاجأة
+            <span>♡</span>
+          </button>
+                </div>
+
+                <div class="card-footer reveal-item">
+                    MADE WITH A LITTLE LOVE
+                </div>
+
+            </div>
+        </section>
+
+
+
+
+        <!-- =========================
+         1.2 سمعت إنك تعبانة
+    ========================== -->
+
+        <section class="screen" id="careScreen">
+            <div class="content-card intro-card care-card">
+
+
+
+                <div class="care-cup reveal-item">
+                    <svg viewBox="0 0 200 170" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="ccG" x1="0" x2="1"><stop offset="0" stop-color="#cdbfae"/><stop offset=".3" stop-color="#fffaf0"/><stop offset=".65" stop-color="#eee2d0"/><stop offset="1" stop-color="#a39280"/></linearGradient>
+                            <radialGradient id="ccT" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#f0b255"/><stop offset="1" stop-color="#9a5a1c"/></radialGradient>
+                        </defs>
+                        <ellipse cx="100" cy="152" rx="84" ry="14" fill="#efe2d2"/>
+                        <ellipse cx="100" cy="148" rx="60" ry="10" fill="#f7efe1"/>
+                        <path d="M44,76 C44,124 66,144 100,144 C134,144 156,124 156,76Z" fill="url(#ccG)"/>
+                        <path d="M152,90 C180,88 184,122 156,130" fill="none" stroke="#e9dccb" stroke-width="10" stroke-linecap="round"/>
+                        <ellipse cx="100" cy="76" rx="56" ry="13" fill="#fffaf2"/>
+                        <ellipse cx="100" cy="78" rx="50" ry="10" fill="url(#ccT)"/>
+                        <ellipse cx="122" cy="77" rx="11" ry="5" fill="#ffe36a" opacity=".95"/>
+                        <path class="steam" d="M82,58 C70,46 94,38 82,22 C74,12 90,6 86,-6"/>
+                        <path class="steam" d="M104,58 C92,46 116,38 104,22 C96,12 112,6 108,-6"/>
+                        <path class="steam" d="M126,58 C114,46 138,38 126,22 C118,12 134,6 130,-6"/>
+                    </svg>
+                </div>
+
+                <h1 class="main-title reveal-item">سمعت إنك تعبانة...</h1>
+
+                <p class="subtitle reveal-item">
+                    ومجتيش الدرس النهاردة انا بزعل اووي بجد لما مشوفكيش في الدرس انا بكون جاي الدرس عشان اشوفك اصلا
+                </p>
+
+                <p class="subtitle reveal-item">
+                    بجد زعلت اوووي لما عرفت انك تعبانه وكمان في ايام عيد ميلادك فا ربنا يشفيكي يارب ♡
+                </p>
+
+                <button class="primary-button gold reveal-item" id="careNext">
+                    كمّلي <span>♡</span>
+                </button>
+
+            </div>
+        </section>
+
+        <!-- =========================
+         1.5 الترحيب + الأغنية (صفحة لوحدها)
+    ========================== -->
+
+        <section class="screen" id="welcomeScreen">
+            <div class="content-card intro-card">
+
+                <div class="eyebrow reveal-item">YOU FOUND YOUR WAY</div>
+
+                <div class="lock-ring reveal-item"><span>♡</span></div>
+
+                <h1 class="main-title reveal-item">أهلًا بيكي يا جنجونتي</h1>
+
+                <p class="subtitle reveal-item">
+                    طالما جاوبتي كل الأسئلة صح، يبقى إنتِ جني الشخص اللي الموقع ده اتعمل عشانه.
+                </p>
+
+                <p class="small-note reveal-item">شغّلي الأغنية الأول، وبعدين اضغطي كمّلي ♡</p>
+
+                <div class="fin-player reveal-item" id="stageHolder"></div>
+
+                <button class="primary-button gold reveal-item" id="finStart">
+                    كمّلي <span>♡</span>
+                </button>
+
+            </div>
+        </section>
+
+
+        <!-- =========================
+         2.5 التهنئة بالعيد ميلاد (صفحة واحدة بس)
+    ========================== -->
+
+        <section class="screen" id="partyScreen">
+            <div class="content-card party-card">
+
+                <div class="eyebrow reveal-item">TODAY IS ALL ABOUT YOU</div>
+
+                <h1 class="party-name reveal-item">كل سنة وإنتِ طيبة يا جوجو ♡</h1>
+
+                <div class="cake-stage reveal-item" id="cakeStage" title="اضغطي على الكيكة"></div>
+
+                <p class="party-wish reveal-item" id="partyWish">
+                    كل سنه وانتِ طيبه يا جني
+                </p>
+
+                <button class="primary-button reveal-item" id="blowButton">
+                    كملي
+                </button>
+
+                <div class="greeting hidden" id="partyGreeting">
+                    <p>النهاردة يوم مش عادي يا جني... النهاردة اتولدت أحلى حاجة حصلتلي في الدنيا ♡</p>
+                    <p>بتمنالك سنة جميله وتحققي كل الي بتتمنيه .</p>
+                    <p>بحبك✨</p>
+                </div>
+
+                <button class="primary-button hidden" id="partyContinue">
+                    كمّلي <span>♡</span>
+                </button>
+
+            </div>
+        </section>
+
+        <!-- =========================
+         4. الظرف
+    ========================== -->
+
+        <section class="screen" id="envelopeScreen">
+            <div class="content-card envelope-card">
+
+                <div class="eyebrow reveal-item">A LETTER FOR YOU</div>
+
+                <h1 class="main-title reveal-item">
+                    Happy Birthday
+                </h1>
+
+                <p class="envelope-subtitle reveal-item">
+                    جنجونتي
+                </p>
+
+                <p class="subtitle reveal-item">
+                    Open the letter, I want to tell you something...
+                </p>
+
+                <button class="envelope-button reveal-item" id="envelopeButton" aria-label="افتحي الظرف">
+          <div class="envelope" id="envelope">
+            <div class="envelope-back"></div>
+            <div class="envelope-paper">
+              <span>For you ♡</span>
+            </div>
+            <div class="envelope-front"></div>
+            <div class="envelope-flap"></div>
+            <div class="envelope-seal">♡</div>
+          </div>
+        </button>
+
+                <p class="tap-hint reveal-item" id="tapHint">
+                    اضغطي على الظرف عشان تفتحيه
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- =========================
+         5. الرسالة
+    ========================== -->
+
+        <section class="screen" id="messageScreen">
+            <div class="letter-container">
+
+                <div class="letter-top">
+                    <span class="eyebrow">A LETTER FROM THE HEART</span>
+                    <span class="letter-heart">♡</span>
+                </div>
+
+                <h1 class="letter-heading">
+                    To My janjonty
+                </h1>
+
+                <div class="letter-decoration">✦ ✧ ✦</div>
+
+                <div class="message-body" id="messageBody"></div>
+
+                <!-- رد جني -->
+
+                <div class="reply-section">
+                    <div class="reply-divider"></div>
+
+                    <h3>عايز أسمع منك ♡</h3>
+
+                    <p>
+                        لو حابة تكتبي أي حاجة بعد ما تقرئي الرسالة، تقدري تبعتي ردك من هنا.
+                    </p>
+
+                    <textarea id="jojoReply" maxlength="2000" rows="5" placeholder="اكتبي ردك هنا..."></textarea>
+
+                    <button class="reply-submit" id="sendReply">
+            إرسال الرد ♡
+          </button>
+
+                    <p id="replyFeedback" class="reply-feedback" aria-live="polite"></p>
+                </div>
+
+                <div class="letter-bottom">
+                    <span>WITH LOVE</span>
+                    <span>♡</span>
+                </div>
+
+                <button class="primary-button read-button" id="readButton">
+          قرأت ♡
+        </button>
+
+            </div>
+        </section>
+
+
+
+
+
+        <!-- =========================
+         5.5 السما (قبل النهاية)
+    ========================== -->
+
+        <section class="screen" id="skyScreen">
+            <div class="sky-stage">
+                <canvas id="skyCanvas"></canvas>
+
+                <div class="sky-top">
+                    <div class="sky-eyebrow">A SKY FULL OF YOU</div>
+                    <h2 class="sky-title">وصّلي النجوم بالترتيب</h2>
+                    <p class="sky-hint" id="skyHint">دوسي على النجمة المنوّرة بالترتيب ✨</p>
+                    <div class="sky-dots" id="skyDots"></div>
+                </div>
+
+                <div class="sky-bottom">
+                    <div class="sky-msg hidden" id="skyMsg">
+                        <p class="sky-big">أحلى كلمة ... ♡</p>
+                        <p>بحبك يا جني.</p>
+                    </div>
+                    <button class="primary-button gold hidden" id="skyContinue">كمّلي <span>♡</span></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================
+         5.7 فانوس الأمنيات (قبل النهاية)
+    ========================== -->
+
+        <section class="screen" id="lanternScreen">
+            <div class="lan-stage" id="lanStage">
+                <div class="lan-moon"></div>
+                <div class="lan-hills"><span class="h1"></span><span class="h2"></span><span class="h3"></span></div>
+                <div class="lan-water"></div>
+                <canvas id="lanCanvas"></canvas>
+
+                <svg class="lan-couple" id="lanCouple" viewBox="0 0 220 250" aria-label="ولد وبنت ماسكين فانوس">
+                    <defs>
+                        <radialGradient id="hlGlow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".95"/><stop offset=".5" stop-color="#ff9a3c" stop-opacity=".45"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>
+                        <linearGradient id="hlBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".5" stop-color="#ffb347"/><stop offset="1" stop-color="#e8782a"/></linearGradient>
+                    </defs>
+                    <path d="M18,214 L202,214 C192,240 160,248 110,248 C60,248 28,240 18,214Z" fill="#0b0618"/>
+                    <path d="M22,214 L198,214" stroke="#ffb066" stroke-opacity=".55" stroke-width="2"/>
+                    <g class="figs">
+                        <!-- الولد -->
+                        <circle cx="78" cy="76" r="13"/>
+                        <path d="M64,74 C62,58 92,56 93,74 C86,65 72,65 64,74Z"/>
+                        <path d="M64,92 C64,88 92,88 92,92 L97,150 L62,150Z"/>
+                        <path d="M63,148 L97,148 L95,214 L83,214 L79,172 L76,214 L64,214Z"/>
+                        <!-- البنت -->
+                        <path d="M126,76 C120,110 124,134 132,152 L152,152 C160,134 162,106 156,76 C152,58 130,58 126,76Z"/>
+                        <circle cx="141" cy="76" r="13"/>
+                        <path d="M130,92 C128,112 124,130 112,158 L104,214 L178,214 L170,158 C158,130 154,112 152,92Z"/>
+                    </g>
+                    <g class="arms">
+                        <path d="M64,98 C56,118 56,136 60,152"/>
+                        <path d="M92,98 C100,86 104,72 106,60"/>
+                        <path d="M130,98 C124,86 119,72 117,60" stroke-width="7"/>
+                        <path d="M152,98 C160,118 160,136 156,154" stroke-width="7"/>
+                    </g>
+                    <g id="heldLantern">
+                        <circle class="halo" cx="111" cy="46" r="40" fill="url(#hlGlow)"/>
+                        <rect x="101" y="26" width="20" height="4" rx="2" fill="#7a3a14"/>
+                        <path d="M100,30 C100,26 122,26 122,30 L126,54 C126,60 96,60 96,54Z" fill="url(#hlBody)"/>
+                        <path d="M107,32 L105,58 M111,32 L111,58 M115,32 L117,58" stroke="rgba(120,40,0,.3)" stroke-width="1"/>
+                        <ellipse cx="111" cy="52" rx="5" ry="4" fill="#fff6d0" opacity=".9"/>
+                        <circle id="lanAnchor" cx="111" cy="44" r="2" fill="none"/>
+                    </g>
+                </svg>
+
+                <div class="lan-ui" id="lanUi">
+                    <div class="sky-eyebrow"> i love you jana</div>
+                    <h2 class="sky-title">اكتبي امنيتك </h2>
+                    <p class="sky-hint"></p>
+                    <textarea id="wishText" maxlength="90" rows="2" placeholder="أنا نفسي..."></textarea>
+                    <button class="primary-button gold" id="wishGo">تم</button>
+                </div>
+
+                <div class="lan-after hidden" id="lanAfter">
+                    <p class="sky-big"></p>
+                    <button class="primary-button gold" id="lanContinue">كمّلي <span>♡</span></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================
+         6. النهاية
+    ========================== -->
+
+        <section class="screen" id="endingScreen">
+            <div class="content-card ending-card">
+
+                <div class="eyebrow reveal-item">THE END... OR A NEW BEGINNING</div>
+
+                <div class="ending-heart reveal-item">♡</div>
+
+                <h1 class="main-title reveal-item">
+                    بحبك أوي يا چنىٰ
+                </h1>
+
+                <p class="ending-text reveal-item">
+                    وكل سنة وإنتِ طيبة
+                </p>
+
+                <div class="ending-decoration reveal-item">
+                    ✧ ✿ ♡ ✿ ✧
+                </div>
+
+                <p class="subtitle reveal-item">
+                    ♡ سلااام ومتوريش الموقع دا لحد
+                </p>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+       مشغل الأغنية الصغير
+  ========================== -->
+
+    <div class="mini-music hidden" id="miniMusic">
+
+        <div class="mini-music-header">
+            <div class="mini-music-title">
+                <span class="mini-music-icon">♫</span>
+                <span>Our song</span>
+            </div>
+
+            <button class="mini-close" id="closeMiniMusic" aria-label="إخفاء المشغل">×</button>
+        </div>
+
+        <div class="mini-player-frame" id="miniPlayerFrame"><iframe id="musicPagePlayer" title="Spotify music player" src="https://open.spotify.com/embed/track/4CoY8ObNGh8Ses7kzGiTfm" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
+
+    </div>
+
+    <button class="show-mini-music" id="showMiniMusic">
+    ♫ الأغنية
+  </button>
+
+
+    <!-- رسالة الإجابة (خلفية بلور) -->
+    <div class="qm" id="quizModal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="qm-card">
+            <div class="qm-icon" id="qmIcon">✕</div>
+            <h3 id="qmTitle"></h3>
+            <p id="qmText"></p>
+            <button class="primary-button" id="qmBtn" type="button">حاولي تاني</button>
+        </div>
+    </div>
+
+    <!-- المكتبات والسكريبت -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
